@@ -42,6 +42,25 @@ header.brand .right .s{font-size:11px;color:var(--gold);letter-spacing:1px;margi
 .note{font-size:11px;color:var(--muted);margin-top:10px}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11.5px;letter-spacing:1px}
 footer .en{font-family:Arial;font-size:10px;letter-spacing:2px;margin-top:4px}
+.ai-btn{font-family:inherit;font-size:10px;letter-spacing:.5px;color:#0B1E33;background:linear-gradient(180deg,#E8C77A,#C69C6D);border:none;border-radius:9px;padding:3px 9px;cursor:pointer;font-weight:700;float:right;line-height:1.5}
+.ai-btn:hover{filter:brightness(1.08)}
+.kpi .ai-btn{float:none;display:inline-block;margin-top:10px}
+.card h3{overflow:hidden}
+.mbk{position:fixed;inset:0;background:rgba(3,10,20,.74);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:44px 16px;overflow:auto}
+.mbk.show{display:flex}
+.modal{width:min(660px,94vw);background:linear-gradient(160deg,#15324f,#0c2036);border:1px solid var(--gold);border-radius:16px;padding:22px 26px 24px;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.modal .mh{display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid #2a4a6b;padding-bottom:12px}
+.modal .mh h2{flex:1;margin:0;font-size:17px;color:var(--gold-lt);letter-spacing:.5px;font-weight:700}
+.modal .mclose{background:none;border:none;color:#93A6BD;font-size:20px;cursor:pointer;line-height:1}
+.modal .mclose:hover{color:#E8C77A}
+.ins-sec{margin-top:15px}
+.ins-sec .lab{font-size:12.5px;font-weight:700;color:#E8C77A;letter-spacing:1px;display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.ins-sec .lab span{color:var(--gold)}
+.ins-sec p{margin:0;font-size:13px;color:#D2DCEA;line-height:1.75}
+.ins-sec ul{margin:0;padding:0;list-style:none}
+.ins-sec li{font-size:13px;color:#D2DCEA;line-height:1.65;padding-left:17px;position:relative;margin-bottom:5px}
+.ins-sec li::before{content:'▸';position:absolute;left:0;color:var(--gold)}
+.mfoot{margin-top:18px;padding-top:12px;border-top:1px solid #21405f;font-size:10.5px;color:var(--muted)}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
 </style></head>
 <body>
@@ -105,6 +124,7 @@ footer .en{font-family:Arial;font-size:10px;letter-spacing:2px;margin-top:4px}
   <div class="scale"></div>
 
   <div class="kpis" id="kpis"></div>
+  <div class="note" style="text-align:right;margin-top:9px">每個關鍵指標皆附 <b style="color:#E8C77A">✦ AI 洞見</b> ，點擊查看企業主視角的「問題分析・問題來源・建議對策」</div>
 
   <div class="section-title"><span class="bar"></span>招生漏斗與轉換率<span class="en">ADMISSIONS FUNNEL &amp; CONVERSION</span></div>
   <div class="grid2">
@@ -156,8 +176,47 @@ footer .en{font-family:Arial;font-size:10px;letter-spacing:2px;margin-top:4px}
   <footer>御策智造學院　SOVEREIGN INTELLIGENT MANUFACTURING ACADEMY　｜　本頁為示意資料（DEMO）・一季一班/每班20人，實際數據接入後即可替換
     <div class="en">以智慧定義製造的未來　·　DEFINING THE FUTURE OF MANUFACTURING WITH INTELLIGENCE</div></footer>
 </div>
+<div class="mbk" id="mbk" onclick="if(event.target===this)closeInsight()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="mh"><h2 id="mTitle"></h2><button class="mclose" aria-label="關閉" onclick="closeInsight()">✕</button></div>
+    <div id="mBody"></div>
+    <div class="mfoot">✦ 由 AI 依本儀表板數據與品牌策略生成的企業主視角洞見，僅供決策參考。</div>
+  </div>
+</div>
 <script>
 const D={"cap": 20, "kpi": {"students": 18, "revenue": 7344000, "conv": 3.6, "aov": 408000, "fillrate": 90, "satis": 4.7, "nps": 72, "alumni": 93}, "impressions": 25000, "funnel": [{"stage": "名單留資", "en": "Leads", "v": 500}, {"stage": "推演會報名", "en": "Event Reg", "v": 140}, {"stage": "推演會出席", "en": "Attended", "v": 92}, {"stage": "一對一診斷", "en": "Diagnosis", "v": 36}, {"stage": "簽約成交", "en": "Enrolled", "v": 18}], "cohort_labels": ["24秋", "25春", "25夏", "25秋", "26春", "26夏"], "cohort_students": [12, 14, 16, 15, 18, 18], "cohort_fill": [60, 70, 80, 75, 90, 90], "cohort_revenue": [470, 560, 660, 600, 720, 734], "series_revenue": [{"name": "全修班・領航指揮官", "amt": 6344000, "n": 13}, {"name": "數位轉型領航班（單）", "amt": 400000, "n": 2}, {"name": "品牌艦隊出海班（單）", "amt": 400000, "n": 2}, {"name": "基業長青掌舵班（單）", "amt": 200000, "n": 1}], "full_vs_single": {"全修班": 13, "單系列": 5}, "by_industry": {"電子・半導體": 6, "金屬加工": 4, "機械設備": 3, "塑膠化工": 2, "食品紡織": 2, "其他": 1}, "by_region": {"北部": 8, "中部": 5, "南部": 4, "海外": 1}, "by_scale": {"1–5 億": 7, "5–10 億": 5, "10–30 億": 4, "30 億以上": 2}, "by_stage": {"已接班": 5, "共治中": 8, "準備接班": 5}, "by_source": {"顧問轉介": 7, "LinkedIn": 5, "商周／天下": 3, "校友推薦": 3}, "roas": [{"ch": "顧問轉介", "cost": 5, "rev": 286, "roas": 57.2}, {"ch": "校友推薦", "cost": 3, "rev": 122, "roas": 40.7}, {"ch": "LinkedIn", "cost": 50, "rev": 204, "roas": 4.1}, {"ch": "商周／天下", "cost": 35, "rev": 122, "roas": 3.5}], "nps_trend": [60, 65, 63, 70, 71, 72], "targets": {"season_target": 20, "season_actual": 18, "year_target": 80, "year_actual": 67}, "refund": {"rate": 2.8, "count": 3, "total": 96}, "consultant_hours": [{"name": "展揚", "h": 24}, {"name": "智伴所", "h": 18}, {"name": "普羅", "h": 16}, {"name": "台灣先智", "h": 14}, {"name": "金龍俊", "h": 12}, {"name": "力銘", "h": 12}, {"name": "安得仕", "h": 12}], "deliverables": [{"name": "數位羅盤・轉型藍圖", "pct": 100}, {"name": "政府補助計畫書", "pct": 85}, {"name": "CIS 品牌優化", "pct": 70}, {"name": "全球專利佈局", "pct": 55}, {"name": "ESG 報告書架構", "pct": 40}, {"name": "股權傳承架構", "pct": 30}], "quality": {"satisfaction": 94, "nps": 72, "completion": 96, "attendance": 92}};
+const INSIGHTS={
+ kpi_students:{t:'本季成交學員 18 人（滿班率 90%）',p:'滿班率逼近天花板，需求大於供給；在「一季一班、每班 20 人」的結構下，營收成長被產能上限卡住，而不是被需求卡住。',s:['一季一班的固定產能，滿班即封頂','高客單＋口碑使需求穩定甚至超額','尚未加開梯次或第二班'],a:['評估一季加開一班，或把開班週期由季縮短為雙月','對未錄取名單建立「候補／下期優先」名單，鎖住超額需求','滿班時以漲價或全修升級，把超額需求轉成利潤']},
+ kpi_revenue:{t:'本季營收 NT$ 734 萬',p:'單班營收 734 萬、客單 41 萬，但約 86% 來自全修班，營收高度集中；全修轉化一鬆動，營收立刻受衝擊。',s:['全修班佔比過高、產品線單一','產能上限封頂單班營收'],a:['守住全修轉化率（這是金雞母）','開高階訂製／私董會等加購，提升 ARPU','加開班或企業包班，突破單班營收天花板']},
+ kpi_conv:{t:'名單→成交轉換 3.6%',p:'對 48.8 萬高客單而言 3.6% 屬合理；最大流失在前段「名單→推演會」（25.5%），後段成交力其實健康。',s:['名單品質參差，廣告帶進大量低意向','推演會邀約吸引力與稀缺感不足'],a:['資源由「衝名單量」轉向「養名單質」','強化推演會稀缺感與一對一邀約','名單分級 SOP，高意向優先進診斷']},
+ kpi_aov:{t:'平均客單價 NT$ 41 萬',p:'反映以全修為主力的精品定位健康，但低於全修定價 48.8 萬，代表單系列在拉低平均。',s:['全修 13／單系列 5 的組合','單系列作為入門誘餌'],a:['把單系列定位為「升級全修」的前段，設升級優惠','加購尊榮品（黃銅羅盤、私董晚宴）拉高 ARPU','避免折扣破壞精品定位']},
+ kpi_alumni:{t:'累積校友 93 人',p:'93 位校友是被低估的資產：既是轉介來源，也是高毛利的續售與私董會池，目前運營不足（校友推薦僅約 3 人／季）。',s:['校友社群尚未系統化經營'],a:['建校友社群與年度私董會，把校友變轉介引擎','推校友專屬進階課／顧問訂閱（續售）','設校友推薦獎勵，把 93 人變業務軍團']},
+ kpi_nps:{t:'學員滿意度 4.7 / NPS 72',p:'NPS 72 屬世界級（>50 即優秀），口碑引擎強健，是轉介與滿班的根本支撐。',s:['高品質交付與顧問師資','精品篩選後對象同質性高'],a:['每屆制度化量測，守住 >70','針對貶損者做結業後回訪補救','把推薦者轉成見證、案例與轉介']},
+ funnel:{t:'招生漏斗・本季',p:'最大破口在前段「名單→推演會報名」（770→196，僅 25.5%）；後段「診斷→成交」48.3% 其實健康。瓶頸是「找對人並邀進場」，不是成交力。',s:['名單來源混雜，廣告帶進低意向','推演會邀約機制與稀缺感不足'],a:['前段改「質」不改「量」，資源轉向顧問轉介／校友','推演會改邀請制／限額，拉高出席率與檔次','漏斗每階段設轉換 KPI 與負責人']},
+ cohort:{t:'近 6 季成交學員數',p:'成交數由 12 穩定成長到 18，逼近滿班 20；成長動能健康，但即將觸及單班產能上限。',s:['口碑與 NPS 上升帶動需求','單班 20 人產能固定'],a:['趨勢觸頂前先規劃擴班或加開梯次','把成長預期轉成明確的年度開班計畫','用候補名單平滑各季波動']},
+ srev:{t:'營收結構・課程',p:'約 86% 營收來自全修班，集中度過高即是風險：全修轉化一波動，營收立刻受衝擊。',s:['產品線單一，缺加購與續售','單系列貢獻僅約 14%'],a:['開發加購（私董會、訂製顧問）與校友續售分散風險','以校友續售建立經常性收入','別讓單一產品扛全部營收']},
+ fill:{t:'滿班率趨勢',p:'滿班率由 60% 升至 90% 且穩定，品牌力與需求面健康；但 90% 代表產能即將見頂。',s:['口碑累積、NPS 上升','單班產能固定'],a:['觸頂前先擴班','滿班後改「候補＋漲價」','把滿班率當定價訊號']},
+ fvs:{t:'全修 vs 單系列',p:'全修佔 72%（13/18），是營收與利潤主體；單系列是入門口，承擔漏斗前段。',s:['全修高價值定位成功'],a:['設計單系列→全修的升級路徑與限時優惠','全修綁尊榮權益強化選擇','全修佔比跌破 70% 應示警']},
+ ind:{t:'學員組成・產業別',p:'電子半導體＋金屬加工約佔 55%，集中在電子供應鏈：利於口碑聚焦，但產業景氣同步風險高。',s:['既有人脈與案例集中該產業'],a:['深耕該產業做成標竿、開專屬班','同時開拓 2–3 個抗週期產業（食品、醫材）','依產業別設計差異化招生素材']},
+ reg:{t:'學員組成・地區別',p:'北部＋中部為主，南部與海外薄弱，存在明顯地理拓展空間。',s:['顧問與活動集中北中'],a:['南部試辦一場閉門推演會探水溫','鎖定東南亞台商二代藍海','依地區配置在地顧問／校友']},
+ scale:{t:'學員組成・企業營收規模',p:'集中在 1–10 億（12 人）為甜蜜點；30 億以上雖少但客單高，可向上開高階產品。',s:['訊息與定價最契合中型企業二代'],a:['針對 1–10 億做精準訊息與案例','為 30 億級開私董／訂製顧問','用規模分層做差異化定價']},
+ stage:{t:'學員組成・接班階段',p:'「共治中」最多（8 人）——這群人痛點最痛、最願付費，是轉換率最高的目標客群。',s:['共治期的權力與轉型焦慮最強'],a:['主打「共治期的權力鞏固與轉型導航」','把共治中設為主力 TA 投放','已接班／準備接班各設不同訊息']},
+ src:{t:'轉介來源',p:'顧問轉介＋校友推薦約佔 56%，口碑通路為主、付費為輔——高毛利結構，但過度依賴關係鏈。',s:['顧問／校友網絡強','付費通路僅補位'],a:['把口碑系統化：轉介獎勵、校友活動','付費通路專注「養名單質」','別讓口碑變成不可複製的個人關係']},
+ roas:{t:'各通路 ROAS',p:'顧問轉介 57×、校友 41×，付費廣告僅 3–4×：口碑通路效率是廣告的十幾倍。',s:['高客單＋信任驅動，廣告難直接成交'],a:['更多預算／誘因投入轉介與校友','付費廣告改定位為「曝光養名單」非直接成交','每通路算 ROAS 再分配預算']},
+ nps:{t:'NPS 趨勢',p:'NPS 由 60 升到 72（>70 屬世界級），是轉介量與滿班率的領先指標，預示口碑引擎持續走強。',s:['課程改版與交付品質提升'],a:['每屆固定量測，守住升勢','把推薦者轉成見證與轉介','NPS 一旦下滑立即追交付與師資']},
+ gseason:{t:'本季招生達成率 90%',p:'本季 18/20 接近目標但未滿；在固定產能下 90% 已是高水準，缺口主要來自最後 2 席。',s:['滿班即上限','最後幾席邊際取得成本高'],a:['用候補名單補滿最後席次','滿班後改以漲價吸收超額需求','把目標與產能一起檢視']},
+ gyear:{t:'年度招生達成率 84%',p:'年度 67/80 落後，主因前幾季滿班率較低（品牌力尚未起來）；動能正在改善。',s:['早期品牌力不足','產能固定，補不回前季缺口'],a:['下季加開梯次補年度缺口','設季度滾動目標與預警','以候補名單拉高達成率']},
+ refund:{t:'退費率 2.8%',p:'遠低於 5% 警戒線，代表交付與期待管理良好——這是高客單能持續經營的信任基礎。',s:['嚴選對象、交付到位'],a:['維持入學前期待校準，別賣過頭','接近 5% 立即查交付落差','把低退費當品牌信任資產對外溝通']},
+ fac:{t:'顧問師資・授課時數',p:'展揚 24hr 負荷最高，師資過度集中單一顧問是交付風險：人一忙或離開，品質與排課都受衝擊。',s:['核心顧問承擔過多時數','缺第二梯與標準化'],a:['分散授課、培養第二梯顧問','把核心顧問方法論做成 SOP／教材','降低對單一顧問的依賴']},
+ deliv:{t:'交付物進度',p:'前段交付（轉型藍圖、補助計畫書）到位，後段（專利 55%、ESG 40%、股權傳承 30%）明顯落後，影響結業價值兌現。',s:['後段交付難度高、跨專業','缺里程碑控管'],a:['為落後交付排補進度與里程碑','設交付落後示警機制','必要時引入外部專業夥伴補位']},
+ qual:{t:'學員滿意度與品質',p:'滿意度 94%、NPS 72、結業率 96%、出席率 92%——整體品質世界級，是口碑與轉介的根本。',s:['交付與師資品質高','精品篩選使對象同質性高'],a:['制度化追蹤四項指標，守住高檔','對貶損者結業後回訪補救','把高分推薦者轉成案例與見證']},
+};
+function secP(lab,txt){return `<div class="ins-sec"><div class="lab"><span>◆</span>${lab}</div><p>${txt}</p></div>`;}
+function secL(lab,arr){return `<div class="ins-sec"><div class="lab"><span>◆</span>${lab}</div><ul>${arr.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;}
+function openInsight(k){const x=INSIGHTS[k];if(!x)return;document.getElementById('mTitle').textContent=x.t;document.getElementById('mBody').innerHTML=secP('問題分析',x.p)+secL('問題來源',x.s)+secL('建議對策',x.a);document.getElementById('mbk').classList.add('show');}
+function closeInsight(){document.getElementById('mbk').classList.remove('show');}
+function aiBtn(k){return `<button class="ai-btn" onclick="openInsight('${k}')">✦ AI 洞見</button>`;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInsight();});
 const PAL=['#D4AF37','#5C9DC0','#C69C6D','#6FAF9B','#B98AB0','#7D8FB3','#E8C77A','#4F7CA8'];
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const compact=n=>{n=+n;return Math.abs(n)>=1e8?(n/1e8).toFixed(2)+' 億':Math.abs(n)>=1e4?Math.round(n/1e4).toLocaleString()+' 萬':fmt(n);};
@@ -202,13 +261,13 @@ function refundCard(el,r){const ret=(100-r.rate).toFixed(1);
 
 const k=D.kpi;
 document.getElementById('kpis').innerHTML=[
- {lab:'本季成交學員',val:k.students+' 人',sub:'滿班 '+D.cap+'・滿班率 '+k.fillrate+'%'},
- {lab:'本季營收',val:'NT$ '+compact(k.revenue),sub:'單班 / 含全修班'},
- {lab:'名單→成交轉換',val:k.conv+' %',sub:'Lead → Enrolled'},
- {lab:'平均客單價',val:'NT$ '+compact(k.aov),sub:'每位學員'},
- {lab:'累積校友',val:k.alumni+' 人',sub:'近 6 季合計'},
- {lab:'學員滿意度',val:k.satis+' / 5',sub:'NPS '+k.nps},
-].map(x=>`<div class="kpi"><div class="lab">${x.lab}</div><div class="val">${x.val}</div><div class="sub">${x.sub}</div></div>`).join('');
+ {key:'kpi_students',lab:'本季成交學員',val:k.students+' 人',sub:'滿班 '+D.cap+'・滿班率 '+k.fillrate+'%'},
+ {key:'kpi_revenue',lab:'本季營收',val:'NT$ '+compact(k.revenue),sub:'單班 / 含全修班'},
+ {key:'kpi_conv',lab:'名單→成交轉換',val:k.conv+' %',sub:'Lead → Enrolled'},
+ {key:'kpi_aov',lab:'平均客單價',val:'NT$ '+compact(k.aov),sub:'每位學員'},
+ {key:'kpi_alumni',lab:'累積校友',val:k.alumni+' 人',sub:'近 6 季合計'},
+ {key:'kpi_nps',lab:'學員滿意度',val:k.satis+' / 5',sub:'NPS '+k.nps},
+].map(x=>`<div class="kpi"><div class="lab">${x.lab}</div><div class="val">${x.val}</div><div class="sub">${x.sub}</div>${aiBtn(x.key)}</div>`).join('');
 
 document.getElementById('imp').textContent=fmt(D.impressions);
 funnel(document.getElementById('funnel'),D.funnel);
@@ -230,4 +289,5 @@ trend(document.getElementById('nps'),D.nps_trend.map((v,i)=>({m:D.cohort_labels[
 hbars(document.getElementById('fac'),D.consultant_hours.map(c=>({label:c.name,value:c.h,disp:c.h+' hr'})));
 progress(document.getElementById('deliv'),D.deliverables);
 rings(document.getElementById('qual'),D.quality);
+['funnel','cohort','srev','fill','fvs','ind','reg','scale','stage','src','roas','nps','gseason','gyear','refund','fac','deliv','qual'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const c=el.closest('.card');const h=c&&c.querySelector('h3');if(h&&INSIGHTS[id])h.insertAdjacentHTML('beforeend',aiBtn(id));});
 </script></body></html>
