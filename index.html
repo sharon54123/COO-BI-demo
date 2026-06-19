@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>御策智造學院 ｜ 學院營運儀表板</title>
+<style>
+:root{--navy:#0B1E33;--navy2:#102942;--card:#13283f;--gold:#C69C6D;--gold-br:#D4AF37;--gold-lt:#E8C77A;--blu:#23456E;--ink:#E7EDF5;--muted:#93A6BD;--line:#21405f}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:radial-gradient(1100px 700px at 80% -10%,#14304d 0,transparent 60%),radial-gradient(900px 600px at -10% 20%,#122a45 0,transparent 55%),var(--navy);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",-apple-system,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.bg-chart{position:fixed;inset:0;pointer-events:none;opacity:.10;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:30px 22px 60px}
+header.brand{display:flex;align-items:center;gap:18px;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+header.brand .logo{flex:0 0 auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+header.brand h1{margin:0;font-size:26px;letter-spacing:2px;color:var(--gold-lt);font-weight:700}
+header.brand .en{margin-top:2px;font-size:11px;letter-spacing:3px;color:var(--muted);font-family:"Helvetica Neue",Arial}
+header.brand .right{margin-left:auto;text-align:right}
+header.brand .right .t{font-size:15px;color:var(--ink);letter-spacing:1px}
+header.brand .right .s{font-size:11px;color:var(--gold);letter-spacing:1px;margin-top:3px}
+.badge{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:2px;color:var(--navy);background:var(--gold);padding:2px 8px;border-radius:10px;font-weight:700}
+.scale{height:14px;margin:18px 0 22px;position:relative;opacity:.55;background:linear-gradient(var(--gold),var(--gold)) left center/100% 1px no-repeat}
+.scale::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 1px,transparent 1px,transparent 28px);background-position:center;background-size:100% 9px;background-repeat:repeat-x}
+.section-title{display:flex;align-items:center;gap:10px;margin:30px 0 14px;font-size:16px;color:var(--ink);letter-spacing:1px}
+.section-title .bar{width:4px;height:18px;background:var(--gold);border-radius:2px}
+.section-title .en{font-size:11px;color:var(--muted);letter-spacing:2px;font-family:Arial}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.kpi{background:linear-gradient(160deg,var(--card),var(--navy2));border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border:1px solid var(--gold);border-radius:50%;opacity:.18}
+.kpi .lab{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:23px;font-weight:700;color:var(--gold-lt);margin-top:8px}
+.kpi .sub{font-size:11px;color:var(--muted);margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.card{background:linear-gradient(160deg,var(--card),var(--navy2));border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 4px;font-size:14.5px;color:var(--ink);font-weight:600}
+.card .cap{font-size:11px;color:var(--muted);margin-bottom:12px;font-family:Arial;letter-spacing:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.barrow{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.barrow .nm{flex:0 0 104px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barrow .track{flex:1;height:14px;background:#0d2238;border-radius:7px;overflow:hidden}
+.barrow .fill{height:100%;border-radius:7px}
+.barrow .vv{flex:0 0 auto;color:var(--gold-lt);font-size:11.5px;min-width:84px;text-align:right}
+.note{font-size:11px;color:var(--muted);margin-top:10px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:11.5px;letter-spacing:1px}
+footer .en{font-family:Arial;font-size:10px;letter-spacing:2px;margin-top:4px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+</style></head>
+<body>
+<svg class="bg-chart" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#C69C6D" stroke-width="1"><circle cx="500" cy="420" r="120"/><circle cx="500" cy="420" r="220"/><circle cx="500" cy="420" r="330"/><circle cx="500" cy="420" r="450"/><line x1="0" y1="420" x2="1000" y2="420"/><line x1="500" y1="-100" x2="500" y2="1000"/><line x1="150" y1="70" x2="850" y2="770"/><line x1="850" y1="70" x2="150" y2="770"/></g></svg>
+<div class="wrap">
+  <header class="brand">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="none" viewBox="0 0 256 256">
+
+  <path d="m126.7 6.33 0.95 53.87c-27.46 0.97-49.54 14.63-62.32 45.14l-10.86 2.28c4.35-12.85 10.47-22.13 18.84-33.09l-5.46-11.41 10.89 5.48c11.18-10.02 21-15.35 38.2-18.43l9.76-43.84z" fill="url(#paint0_linear_273_153)"/>
+  <path d="m20.32 116.1 15.29-2.58c7.48-39.47 38.17-69.79 77.11-76.5l4.37-17.99c-47.61 4.13-91.22 45.82-96.77 97.07z" fill="url(#paint1_linear_273_153)"/>
+  <path d="m137.7 20.12 2.64 15.41c38.45 7.53 68.02 36.65 74.86 78.7l18.17 2.76c-4.41-46.21-44.2-90.93-95.67-96.87z" fill="url(#paint2_linear_273_153)"/>
+  <path d="m138.4 50.62c15.74 3.12 28.39 9.56 40.44 19.88l10.15-6.69-5.04 11.98c11 12.22 17.61 26.22 19.39 42.58l46.69 10.19-57.91 1.46c1.82-30.81-16.36-57.63-46.78-66.38l-6.94-13.02z" fill="url(#paint3_linear_273_153)"/>
+  <path d="m5.31 127.1 57.05-0.97c-0.43 28 17.35 55.76 46.93 63.84l0.83 12.11c-14.01-3.19-24.83-9.86-35-19.31l-8.21 5.96 5.47-11.13c-10.6-10.81-17.1-22.13-20.42-39.53l-46.65-10.97z" fill="url(#paint4_linear_273_153)"/>
+  <path d="m21.19 137.8 16.43 3.7c6.59 36.44 37.65 68.78 78.44 73.45l1.68 17.4c-48.46-0.64-91.59-43.3-96.55-94.55z" fill="url(#paint5_linear_273_153)"/>
+  <path d="m234.6 137-16.16 2.34c-7.16 38.13-35.79 68.79-76.25 76.13l-3.58 15.99c47.19-4.62 90.37-44.17 95.99-94.46z" fill="url(#paint6_linear_273_153)"/>
+  <path d="m190.7 145.7 10.3 0.97c-5 12.97-10.3 21.78-16.87 29.97l3.86 10.25-7.74-5.88c-13.42 13.12-26.49 19.03-45.11 21.75l-10.29 45.61-3.12-56.88c29.45-0.57 55.39-15.4 68.97-45.79z" fill="url(#paint7_linear_273_153)"/>
+  <path d="m86.32 129.2 32.75 7.18 6.37 29.19 38.85-74.23-77.97 37.86z" fill="url(#paint8_linear_273_153)"/>
+  <defs>
+    <linearGradient id="paint0_linear_273_153" x1="91.1" x2="91.1" y1="6.325" y2="107.6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_273_153" x1="68.7" x2="68.7" y1="18.99" y2="116.1" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint2_linear_273_153" x1="185.6" x2="185.6" y1="20.12" y2="117" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint3_linear_273_153" x1="194.2" x2="194.2" y1="50.62" y2="130" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint4_linear_273_153" x1="61.52" x2="61.52" y1="126.1" y2="202.1" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint5_linear_273_153" x1="69.47" x2="69.47" y1="137.8" y2="232.3" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint6_linear_273_153" x1="186.6" x2="186.6" y1="137" y2="231.4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint7_linear_273_153" x1="161.4" x2="161.4" y1="145.7" y2="248.4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+    <linearGradient id="paint8_linear_273_153" x1="125.3" x2="125.3" y1="91.33" y2="165.6" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCE99A" offset="0"/>
+      <stop stop-color="#A97C38" offset="1"/>
+    </linearGradient>
+  </defs>
+</svg></div>
+    <div><h1>御策智造學院</h1><div class="en">SOVEREIGN INTELLIGENT MANUFACTURING ACADEMY</div></div>
+    <div class="right"><div class="t">學院營運儀表板</div><div class="s">ACADEMY OPERATIONS DASHBOARD</div><div class="badge">示意資料 DEMO ・ 一季一班 / 每班 20 人</div></div>
+  </header>
+  <div class="scale"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="section-title"><span class="bar"></span>招生漏斗與轉換率<span class="en">ADMISSIONS FUNNEL &amp; CONVERSION</span></div>
+  <div class="grid2">
+    <div class="card"><h3>招生漏斗・本季（滿班 20）</h3><div class="cap">FROM LEADS TO ENROLLED ｜ 行銷觸及 <b id="imp" style="color:#E8C77A"></b></div><div id="funnel"></div></div>
+    <div class="card"><h3>近 6 季成交學員數</h3><div class="cap">ENROLLED · LAST 6 COHORTS（CAP 20）</div><div id="cohort"></div>
+      <div style="margin-top:14px"><div class="cap">近 6 季營收（萬）REVENUE</div><div id="cohortRev"></div></div></div>
+  </div>
+
+  <div class="section-title"><span class="bar"></span>課程營收與滿班<span class="en">REVENUE &amp; FILL RATE</span></div>
+  <div class="grid3">
+    <div class="card"><h3>營收結構・課程</h3><div class="cap">REVENUE MIX</div><div id="srev"></div></div>
+    <div class="card"><h3>滿班率趨勢・近 6 季</h3><div class="cap">FILL RATE TREND（CAP 20）</div><div id="fill"></div></div>
+    <div class="card"><h3>全修 vs 單系列</h3><div class="cap">FULL PROGRAM vs SINGLE</div><div id="fvs"></div></div>
+  </div>
+
+  <div class="section-title"><span class="bar"></span>招生目標與風險<span class="en">TARGETS &amp; RISK</span></div>
+  <div class="grid3">
+    <div class="card" style="text-align:center"><h3 style="text-align:left">本季招生達成率</h3><div class="cap" style="text-align:left">SEASON TARGET ATTAINMENT</div><div id="gseason"></div></div>
+    <div class="card" style="text-align:center"><h3 style="text-align:left">年度招生達成率</h3><div class="cap" style="text-align:left">ANNUAL TARGET ATTAINMENT</div><div id="gyear"></div></div>
+    <div class="card"><h3>退費率</h3><div class="cap">REFUND / WITHDRAWAL RATE ・ 越低越好</div><div id="refund"></div></div>
+  </div>
+
+  <div class="section-title"><span class="bar"></span>學員組成分析<span class="en">STUDENT PROFILE</span></div>
+  <div class="grid3">
+    <div class="card"><h3>產業別</h3><div class="cap">BY INDUSTRY</div><div id="ind"></div></div>
+    <div class="card"><h3>地區別</h3><div class="cap">BY REGION</div><div id="reg"></div></div>
+    <div class="card"><h3>企業營收規模</h3><div class="cap">COMPANY REVENUE SCALE</div><div id="scale"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><h3>接班階段</h3><div class="cap">SUCCESSION STAGE</div><div id="stage"></div></div>
+    <div class="card"><h3>轉介來源</h3><div class="cap">ACQUISITION SOURCE</div><div id="src"></div></div>
+  </div>
+
+  <div class="section-title"><span class="bar"></span>通路成效與口碑<span class="en">CHANNEL ROI &amp; ADVOCACY</span></div>
+  <div class="grid2">
+    <div class="card"><h3>各通路 ROAS（廣告投報率）</h3><div class="cap">RETURN ON AD SPEND · 營收 ÷ 花費</div><div id="roas"></div>
+      <div class="note">零成本的 <b style="color:#E8C77A">顧問轉介・校友推薦</b> ROAS 最高 → 口碑引擎比買廣告划算。</div></div>
+    <div class="card"><h3>NPS 淨推薦值・近 6 季</h3><div class="cap">NET PROMOTER SCORE TREND</div><div id="nps"></div>
+      <div class="note">NPS 是轉介量的領先指標；穩定上升代表口碑引擎持續變強。</div></div>
+  </div>
+
+  <div class="section-title"><span class="bar"></span>顧問師資與交付<span class="en">FACULTY &amp; DELIVERABLES</span></div>
+  <div class="grid3">
+    <div class="card"><h3>顧問授課時數</h3><div class="cap">FACULTY TEACHING HOURS ｜ 108 hr</div><div id="fac"></div></div>
+    <div class="card"><h3>交付物進度</h3><div class="cap">DELIVERABLES PROGRESS</div><div id="deliv"></div></div>
+    <div class="card"><h3>學員滿意度</h3><div class="cap">SATISFACTION &amp; QUALITY</div><div id="qual"></div></div>
+  </div>
+
+  <footer>御策智造學院　SOVEREIGN INTELLIGENT MANUFACTURING ACADEMY　｜　本頁為示意資料（DEMO）・一季一班/每班20人，實際數據接入後即可替換
+    <div class="en">以智慧定義製造的未來　·　DEFINING THE FUTURE OF MANUFACTURING WITH INTELLIGENCE</div></footer>
+</div>
+<script>
+const D={"cap": 20, "kpi": {"students": 18, "revenue": 7344000, "conv": 3.6, "aov": 408000, "fillrate": 90, "satis": 4.7, "nps": 72, "alumni": 93}, "impressions": 25000, "funnel": [{"stage": "名單留資", "en": "Leads", "v": 500}, {"stage": "推演會報名", "en": "Event Reg", "v": 140}, {"stage": "推演會出席", "en": "Attended", "v": 92}, {"stage": "一對一診斷", "en": "Diagnosis", "v": 36}, {"stage": "簽約成交", "en": "Enrolled", "v": 18}], "cohort_labels": ["24秋", "25春", "25夏", "25秋", "26春", "26夏"], "cohort_students": [12, 14, 16, 15, 18, 18], "cohort_fill": [60, 70, 80, 75, 90, 90], "cohort_revenue": [470, 560, 660, 600, 720, 734], "series_revenue": [{"name": "全修班・領航指揮官", "amt": 6344000, "n": 13}, {"name": "數位轉型領航班（單）", "amt": 400000, "n": 2}, {"name": "品牌艦隊出海班（單）", "amt": 400000, "n": 2}, {"name": "基業長青掌舵班（單）", "amt": 200000, "n": 1}], "full_vs_single": {"全修班": 13, "單系列": 5}, "by_industry": {"電子・半導體": 6, "金屬加工": 4, "機械設備": 3, "塑膠化工": 2, "食品紡織": 2, "其他": 1}, "by_region": {"北部": 8, "中部": 5, "南部": 4, "海外": 1}, "by_scale": {"1–5 億": 7, "5–10 億": 5, "10–30 億": 4, "30 億以上": 2}, "by_stage": {"已接班": 5, "共治中": 8, "準備接班": 5}, "by_source": {"顧問轉介": 7, "LinkedIn": 5, "商周／天下": 3, "校友推薦": 3}, "roas": [{"ch": "顧問轉介", "cost": 5, "rev": 286, "roas": 57.2}, {"ch": "校友推薦", "cost": 3, "rev": 122, "roas": 40.7}, {"ch": "LinkedIn", "cost": 50, "rev": 204, "roas": 4.1}, {"ch": "商周／天下", "cost": 35, "rev": 122, "roas": 3.5}], "nps_trend": [60, 65, 63, 70, 71, 72], "targets": {"season_target": 20, "season_actual": 18, "year_target": 80, "year_actual": 67}, "refund": {"rate": 2.8, "count": 3, "total": 96}, "consultant_hours": [{"name": "展揚", "h": 24}, {"name": "智伴所", "h": 18}, {"name": "普羅", "h": 16}, {"name": "台灣先智", "h": 14}, {"name": "金龍俊", "h": 12}, {"name": "力銘", "h": 12}, {"name": "安得仕", "h": 12}], "deliverables": [{"name": "數位羅盤・轉型藍圖", "pct": 100}, {"name": "政府補助計畫書", "pct": 85}, {"name": "CIS 品牌優化", "pct": 70}, {"name": "全球專利佈局", "pct": 55}, {"name": "ESG 報告書架構", "pct": 40}, {"name": "股權傳承架構", "pct": 30}], "quality": {"satisfaction": 94, "nps": 72, "completion": 96, "attendance": 92}};
+const PAL=['#D4AF37','#5C9DC0','#C69C6D','#6FAF9B','#B98AB0','#7D8FB3','#E8C77A','#4F7CA8'];
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const compact=n=>{n=+n;return Math.abs(n)>=1e8?(n/1e8).toFixed(2)+' 億':Math.abs(n)>=1e4?Math.round(n/1e4).toLocaleString()+' 萬':fmt(n);};
+function hbars(el,items,color){const max=Math.max(...items.map(i=>i.value))||1;
+  el.innerHTML=items.map((i,ix)=>{const c=color||PAL[ix%PAL.length];
+    return `<div class="barrow"><div class="nm" title="${i.label}">${i.label}</div><div class="track"><div class="fill" style="width:${Math.max(3,i.value/max*100)}%;background:linear-gradient(90deg,#7d6334,${c})"></div></div><div class="vv">${i.disp}</div></div>`;}).join('');}
+function donut(el,items,opts={}){const tot=items.reduce((s,i)=>s+i.value,0)||1;const R=58,r=36,cx=70,cy=70;let a=-Math.PI/2,paths='';
+  items.forEach((it,ix)=>{const f=it.value/tot,a2=a+f*2*Math.PI;const x1=cx+R*Math.cos(a),y1=cy+R*Math.sin(a),x2=cx+R*Math.cos(a2),y2=cy+R*Math.sin(a2),xi2=cx+r*Math.cos(a2),yi2=cy+r*Math.sin(a2),xi1=cx+r*Math.cos(a),yi1=cy+r*Math.sin(a),lg=f>.5?1:0;
+    paths+=`<path d="M${x1} ${y1} A${R} ${R} 0 ${lg} 1 ${x2} ${y2} L${xi2} ${yi2} A${r} ${r} 0 ${lg} 0 ${xi1} ${yi1} Z" fill="${PAL[ix%PAL.length]}"/>`;a=a2;});
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:16px"><svg width="140" height="140" viewBox="0 0 140 140">${paths}<text x="70" y="66" text-anchor="middle" fill="#E8C77A" font-size="19" font-weight="700">${opts.center||fmt(tot)}</text><text x="70" y="84" text-anchor="middle" fill="#93A6BD" font-size="10">${opts.unit||''}</text></svg>
+    <div class="legend" style="flex-direction:column;gap:7px;margin:0">${items.map((it,ix)=>`<span><i style="background:${PAL[ix%PAL.length]}"></i>${it.label}　<b style="color:#cfe">${it.disp||fmt(it.value)}</b></span>`).join('')}</div></div>`;}
+function trend(el,pts,color,unit){const W=1040,H=200,pl=46,pr=14,pt=14,pb=26;const maxv=Math.max(...pts.map(p=>p.v))||1;
+  const X=i=>pl+(W-pl-pr)*(i/(pts.length-1||1)),Y=v=>pt+(H-pt-pb)*(1-v/maxv);let g='';
+  for(let k=0;k<=3;k++){const v=maxv*k/3,y=Y(v);g+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#21405f"/><text x="${pl-7}" y="${y+4}" text-anchor="end" fill="#6f86a3" font-size="10">${Math.round(v)}</text>`;}
+  pts.forEach((p,i)=>g+=`<text x="${X(i)}" y="${H-7}" text-anchor="middle" fill="#7e97b4" font-size="10">${p.m}</text>`);
+  const line=pts.map((p,i)=>`${X(i)},${Y(p.v)}`).join(' ');
+  g+=`<polygon points="${pl},${Y(0)} ${line} ${W-pr},${Y(0)}" fill="${color}" opacity="0.13"/><polyline points="${line}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  pts.forEach((p,i)=>g+=`<circle cx="${X(i)}" cy="${Y(p.v)}" r="3" fill="${color}"/><text x="${X(i)}" y="${Y(p.v)-8}" text-anchor="middle" fill="#E8C77A" font-size="10.5" font-weight="700">${p.v}${unit==='%'?'%':''}</text>`);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>`;}
+function funnel(el,stages){const W=1040,rh=52;const max=stages[0].v;const H=stages.length*rh+10;let g='';
+  stages.forEach((s,i)=>{const w=Math.max(60,s.v/max*(W-260));const x=(W-w)/2,y=10+i*rh;
+    g+=`<rect x="${x}" y="${y}" width="${w}" height="${rh-12}" rx="5" fill="${i%2?'#5C9DC0':'#C69C6D'}" opacity="${1-i*0.07}"/>
+        <text x="${x-12}" y="${y+(rh-12)/2+4}" text-anchor="end" fill="#E7EDF5" font-size="12.5">${s.stage}</text>
+        <text x="${W/2}" y="${y+(rh-12)/2+5}" text-anchor="middle" fill="#0B1E33" font-size="13" font-weight="700">${fmt(s.v)}</text>`;
+    if(i>0){const cr=(s.v/stages[i-1].v*100).toFixed(1);g+=`<text x="${W-8}" y="${y+(rh-12)/2+4}" text-anchor="end" fill="#9FE1CB" font-size="11.5">▲ ${cr}%</text>`;}
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${g}</svg>
+    <div class="note">名單 → 成交總轉換率 <b style="color:#E8C77A">${(stages[stages.length-1].v/stages[0].v*100).toFixed(1)}%</b></div>`;}
+function progress(el,items){el.innerHTML=items.map(i=>`<div class="barrow"><div class="nm" style="flex-basis:130px" title="${i.name}">${i.name}</div><div class="track"><div class="fill" style="width:${i.pct}%;background:linear-gradient(90deg,#7d6334,${i.pct>=80?'#9FE1CB':i.pct>=50?'#D4AF37':'#C69C6D'})"></div></div><div class="vv">${i.pct}%</div></div>`).join('');}
+function rings(el,q){const items=[['整體滿意度',q.satisfaction],['NPS',q.nps],['結業率',q.completion],['出席率',q.attendance]];
+  el.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+items.map(([lab,v])=>{const f=Math.min(100,lab==='NPS'?(v+100)/2:v);const c=2*Math.PI*26,off=c*(1-f/100);
+    return `<div style="text-align:center"><svg width="92" height="92" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#0d2238" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="#D4AF37" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" fill="#E8C77A" font-size="15" font-weight="700">${v}</text></svg><div class="note" style="margin:0">${lab}</div></div>`;}).join('')+'</div>';}
+
+function gauge(el,pct,sub){const cx=80,cy=80,R=60,a0=Math.PI*0.75,a1=Math.PI*2.25,frac=Math.min(1,pct/100);
+  const arc=(s,e)=>{const x1=cx+R*Math.cos(s),y1=cy+R*Math.sin(s),x2=cx+R*Math.cos(e),y2=cy+R*Math.sin(e),lg=(e-s)>Math.PI?1:0;return `M${x1} ${y1} A${R} ${R} 0 ${lg} 1 ${x2} ${y2}`;};
+  el.innerHTML=`<svg width="180" height="148" viewBox="0 0 160 140"><path d="${arc(a0,a1)}" fill="none" stroke="#0d2238" stroke-width="13" stroke-linecap="round"/><path d="${arc(a0,a0+(a1-a0)*frac)}" fill="none" stroke="${pct>=100?'#9FE1CB':'#D4AF37'}" stroke-width="13" stroke-linecap="round"/><text x="80" y="84" text-anchor="middle" fill="#E8C77A" font-size="30" font-weight="700">${Math.round(pct)}%</text></svg><div class="note" style="margin-top:2px">${sub}</div>`;}
+function refundCard(el,r){const ret=(100-r.rate).toFixed(1);
+  el.innerHTML=`<div style="display:flex;align-items:baseline;gap:10px;margin:6px 0 12px"><span style="font-size:34px;font-weight:700;color:#E8C77A">${r.rate}%</span><span class="note" style="margin:0">近 6 季 ${r.count} / ${r.total} 人退費</span></div>
+    <div class="barrow"><div class="nm">留存率</div><div class="track"><div class="fill" style="width:${ret}%;background:linear-gradient(90deg,#3b6d56,#9FE1CB)"></div></div><div class="vv">${ret}%</div></div>
+    <div class="barrow"><div class="nm">退費率</div><div class="track"><div class="fill" style="width:${Math.max(3,r.rate)}%;background:linear-gradient(90deg,#7a3b3b,#E24B4A)"></div></div><div class="vv">${r.rate}%</div></div>
+    <div class="note">精品高客單路線退費率偏低；超過 <b style="color:#E8C77A">5%</b> 需檢視交付與期待落差。</div>`;}
+
+const k=D.kpi;
+document.getElementById('kpis').innerHTML=[
+ {lab:'本季成交學員',val:k.students+' 人',sub:'滿班 '+D.cap+'・滿班率 '+k.fillrate+'%'},
+ {lab:'本季營收',val:'NT$ '+compact(k.revenue),sub:'單班 / 含全修班'},
+ {lab:'名單→成交轉換',val:k.conv+' %',sub:'Lead → Enrolled'},
+ {lab:'平均客單價',val:'NT$ '+compact(k.aov),sub:'每位學員'},
+ {lab:'累積校友',val:k.alumni+' 人',sub:'近 6 季合計'},
+ {lab:'學員滿意度',val:k.satis+' / 5',sub:'NPS '+k.nps},
+].map(x=>`<div class="kpi"><div class="lab">${x.lab}</div><div class="val">${x.val}</div><div class="sub">${x.sub}</div></div>`).join('');
+
+document.getElementById('imp').textContent=fmt(D.impressions);
+funnel(document.getElementById('funnel'),D.funnel);
+trend(document.getElementById('cohort'),D.cohort_labels.map((m,i)=>({m,v:D.cohort_students[i]})),'#D4AF37');
+hbars(document.getElementById('cohortRev'),D.cohort_labels.map((m,i)=>({label:m,value:D.cohort_revenue[i],disp:D.cohort_revenue[i]+' 萬'})),'#5C9DC0');
+donut(document.getElementById('srev'),D.series_revenue.map(s=>({label:s.name,value:s.amt,disp:compact(s.amt)})),{center:compact(D.kpi.revenue),unit:'NT$'});
+trend(document.getElementById('fill'),D.cohort_labels.map((m,i)=>({m,v:D.cohort_fill[i]})),'#6FAF9B','%');
+donut(document.getElementById('fvs'),Object.entries(D.full_vs_single).map(([k,v])=>({label:k,value:v,disp:v+' 人'})),{center:D.kpi.students,unit:'人'});
+gauge(document.getElementById('gseason'),D.targets.season_actual/D.targets.season_target*100,'目標 '+D.targets.season_target+' 人 / 實際 '+D.targets.season_actual+' 人');
+gauge(document.getElementById('gyear'),D.targets.year_actual/D.targets.year_target*100,'目標 '+D.targets.year_target+' 人 / 已招 '+D.targets.year_actual+' 人（近 4 季）');
+refundCard(document.getElementById('refund'),D.refund);
+donut(document.getElementById('ind'),Object.entries(D.by_industry).map(([k,v])=>({label:k,value:v,disp:v+' 人'})),{center:D.kpi.students,unit:'人'});
+donut(document.getElementById('reg'),Object.entries(D.by_region).map(([k,v])=>({label:k,value:v,disp:v+' 人'})),{center:D.kpi.students,unit:'人'});
+hbars(document.getElementById('scale'),Object.entries(D.by_scale).map(([k,v])=>({label:k,value:v,disp:v+' 人'})));
+hbars(document.getElementById('stage'),Object.entries(D.by_stage).map(([k,v])=>({label:k,value:v,disp:v+' 人'})),'#6FAF9B');
+hbars(document.getElementById('src'),Object.entries(D.by_source).map(([k,v])=>({label:k,value:v,disp:v+' 人'})));
+hbars(document.getElementById('roas'),D.roas.map(r=>({label:r.ch,value:r.roas,disp:r.roas.toFixed(1)+'× ・花'+r.cost+'萬'})));
+trend(document.getElementById('nps'),D.nps_trend.map((v,i)=>({m:D.cohort_labels[i],v})),'#D4AF37');
+hbars(document.getElementById('fac'),D.consultant_hours.map(c=>({label:c.name,value:c.h,disp:c.h+' hr'})));
+progress(document.getElementById('deliv'),D.deliverables);
+rings(document.getElementById('qual'),D.quality);
+</script></body></html>
